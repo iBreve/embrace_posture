@@ -1,0 +1,42 @@
+{
+    "dds": {
+      "ddsmodule": {
+        "dds": {
+          "domain": 42,
+          "allowlist": [
+            { "name": "rt/skill/embrace_posture/*" },
+            { "name": "rt/session_id" }
+          ],
+          "blocklist": [
+            { "name": "rt/rosout" },
+            { "name": "rt/parameter_events" }
+          ]
+        },
+        "topics": {
+          "name": "*",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history-depth": 10
+          }
+        },
+        "ddsenabler": null,
+        "specs": {
+          "threads": 12,
+          "logging": {
+            "stdout": true,
+            "verbosity": "info"
+          }
+        }
+      },
+      "ngsild": {
+        "topics": {
+          "rt/skill/embrace_posture/priority": {
+            "entityType": "EmbraceEvent",
+            "entityId": "urn:ngsi-ld:EmbraceEvent:embrace_posture",
+            "attribute": "priorityDetected"
+          }
+        }
+      }
+    }
+  }

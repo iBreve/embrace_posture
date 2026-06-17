@@ -1,0 +1,30 @@
+/embrace_posture:
+  ros__parameters:
+    # Topic carrying posture labels produced by model_handler.
+    posture_topic: /skill/embrace_posture/posture
+    # Topic used to enable/disable model_handler inference during a skill run.
+    compute_enable_topic: /skill/embrace_posture/compute_enable
+    # Number of equal intervals used to sample frames during a request duration.
+    nb_duration_splits: 10
+    # Number of people the model recognises
+    nb_persons: 6
+
+/model_handler:
+  ros__parameters:
+    # Camera topic used as input for posture detection/classification.
+    camera_topic: /camera/image_raw
+    # Class topics for normal class output and high-priority class output.
+    posture_topic: /skill/embrace_posture/posture
+    high_priority_topic: /skill/embrace_posture/priority
+    # Topic used to enable/disable inference during a skill run.
+    compute_enable_topic: /skill/embrace_posture/compute_enable
+    # ONNX model file expected under share/embrace_posture/models/.
+    posture_model_name: model.onnx
+    # Minimum keypoint confidence required by the rule-based classifier.
+    confidence_threshold: 0.5
+    # The class label for the high-priority posture.
+    high_priority_class: embrace
+    # Enable FIWARE Orion-LD decision event reporting.
+    use_orion_ld: false
+    # Base URL for the Orion-LD broker when use_orion_ld is true.
+    orion_ld_url: http://localhost:1026

@@ -1,0 +1,2 @@
+embrace_posture:
+  launch: "embrace_posture embrace_posture.launch.py"
