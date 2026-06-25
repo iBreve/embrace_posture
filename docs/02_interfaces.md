@@ -17,7 +17,7 @@ The skill runs on ROS 2 Jazzy / Vulcanexus and is composed of these nodes: `embr
 ### Published topics
 
 - `/skill/embrace_posture/posture` — `embrace_posture_skill_msgs/msg/PostureLabelArray` (per-frame posture labels)
-- `/skill/embrace_posture/priority` — `std_msgs/msg/Bool`, published while the configured `high_priority_class` (default `embrace`) is detected
+- `/skill/embrace_posture/priority` — `std_msgs/msg/Bool`, published while the configured `high_priority_class` (default `higher`) is detected
 
 ### Action
 
@@ -29,7 +29,7 @@ Action type: `embrace_posture_skill_msgs/action/EmbracePosture` on endpoint `/sk
 
 ### Parameters
 
-All runtime parameters are defined in `ros2_ws/embrace_posture/config/00-defaults.yml`. Key parameters include `camera_topic`, `posture_model_name` (default `model.onnx`), `high_priority_class` (default `embrace`), `use_orion_ld` and `orion_ld_url`. See the README parameter tables for the full list.
+All runtime parameters are defined in `ros2_ws/embrace_posture/config/00-defaults.yml`. Key parameters include `camera_topic`, `posture_model_name` (default `model.onnx`), `high_priority_class` (default `higher`), `use_orion_ld` and `orion_ld_url`. See the README parameter tables for the full list.
 
 ## FIWARE / NGSI-LD
 
@@ -37,7 +37,7 @@ When `use_orion_ld=true`, high-priority detections are reported as `EmbraceEvent
 
 | NGSI-LD entity type | Property | Meaning |
 |---|---|---|
-| `EmbraceEvent` | `class` | Detected high-priority class label (e.g. `embrace`) |
+| `EmbraceEvent` | `class` | Detected high-priority class label (e.g. `higher`) |
 | `EmbraceEvent` | `source` | Originating skill (`embrace_posture`) |
 | `EmbraceEvent` | `detectedAt` | Event timestamp |
 
@@ -47,7 +47,7 @@ Example payload:
 {
   "id": "urn:ngsi-ld:EmbraceEvent:embrace_posture:001",
   "type": "EmbraceEvent",
-  "class":  { "type": "Property", "value": "embrace" },
+  "class":  { "type": "Property", "value": "higher" },
   "source": { "type": "Property", "value": "embrace_posture" },
   "detectedAt": { "type": "Property", "value": "2026-06-30T10:15:00Z" },
   "@context": [
@@ -63,6 +63,22 @@ curl -s 'http://localhost:1026/ngsi-ld/v1/entities?type=EmbraceEvent&options=key
 ```
 
 NGSI-LD reporting is optional and off by default; the skill is fully functional over ROS 2 alone.
+
+Alternatively, the `/skill/embrace_posture/priority` topic can be bridged to Orion-LD at the DDS layer using the Vulcanexus DDS↔NGSI-LD enabler. The bridge configuration lives at `config/orionld.json` in the repository root and maps the priority topic to an `EmbraceEvent` entity. This has a different entity structure, in that only one entity is created for the skill, and the attribute is simeply whether `priorityDetected` rather than a `class`.
+
+Example bridge configuration:
+
+```json
+"ngsild": {
+  "topics": {
+    "rt/skill/embrace_posture/priority": {
+      "entityType": "EmbraceEvent",
+      "entityId": "urn:ngsi-ld:EmbraceEvent:embrace_posture",
+      "attribute": "priorityDetected"
+    }
+  }
+}
+```
 
 ## ROS4HRI / REP-155
 

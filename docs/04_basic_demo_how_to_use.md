@@ -2,9 +2,21 @@
 
 Unlike the hello world (which only proves installation), the basic demo runs the full path end-to-end.
 
-## 1. Launch with a camera
+## 1. Provide a camera image stream
 
-Remap `camera_topic` to a live or recorded image stream:
+From the repository root, play the bundled example rosbag (publishes `/camera/image_raw`, which matches the default `camera_topic`):
+
+```bash
+ros2 bag play ./examples/embrace_posture
+```
+
+In a second terminal, launch the skill. When using the bundled rosbag, the default `camera_topic` is already correct:
+
+```bash
+ros2 launch embrace_posture embrace_posture.launch.py
+```
+
+For a live camera, remap `camera_topic` as needed:
 
 ```bash
 ros2 launch embrace_posture embrace_posture.launch.py \
@@ -21,14 +33,14 @@ ros2 action send_goal /skill/embrace_posture \
 
 ## 3. Expected output
 
-While the goal is active you should see per-frame posture labels on `/skill/embrace_posture/posture`, and a `True` on `/skill/embrace_posture/priority` while the high-priority class (`embrace`) is observed. The action returns `found=true` if the target class ratio exceeds the requested `class_appearance_percentage` within the window. With `use_orion_ld:=true`, an `EmbraceEvent` entity also appears in the Orion-LD broker.
+While the goal is active you should see per-frame posture labels on `/skill/embrace_posture/posture`, and a `True` on `/skill/embrace_posture/priority` while the high-priority class (`higher`) is observed. The action returns `found=true` if the target class ratio exceeds the requested `class_appearance_percentage` within the window. With `use_orion_ld:=true`, an `EmbraceEvent` entity also appears in the Orion-LD broker.
 
 ## Configuration and execution paths
 
 - **Use your own model / rule.** Replace the default classifier at `detect()` and `classify()` in `ros2_ws/embrace_posture/embrace_posture/model_handler.py` and set `posture_model_name:=your_model.onnx` at launch. The labels you return are what you pass as `class_to_look_for`.
-- **Change the high-priority class.** Set `high_priority_class` (default `embrace`) to the label that should raise the `/priority` signal and the optional Orion-LD event.
+- **Change the high-priority class.** Set `high_priority_class` (default `higher`) to the label that should raise the `/priority` signal and the optional Orion-LD event.
 - **Enable context-broker reporting.** Set `use_orion_ld:=true` and point `orion_ld_url` at your Orion-LD broker.
-- **Run without hardware.** Remap `camera_topic` to a recorded or mock image topic to reproduce the demo without a live camera.
+- **Run without hardware.** Play the bundled rosbag: `ros2 bag play ./examples/embrace_gesture` (from the repository root).
 
 ## Troubleshooting
 

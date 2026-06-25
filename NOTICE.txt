@@ -1,0 +1,25 @@
+EMBRACE Posture Skill
+
+Copyright (c) 2026 iBreve Ltd
+
+This product includes the following third-party components:
+
+MoveNet MultiPose Lightning ONNX model (models/model.onnx)
+
+  Source: https://huggingface.co/Xenova/movenet-multipose-lightning
+
+  License: Apache License 2.0
+
+  Copyright: Google LLC
+
+hri_msgs
+
+  Source: https://github.com/ros4hri/hri_msgs
+
+  License: Apache License 2.0
+
+std_skills / launch_pal
+
+      Source: PAL Robotics
+
+      License: Apache License 2.0

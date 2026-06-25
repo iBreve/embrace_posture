@@ -23,7 +23,7 @@
     # Minimum keypoint confidence required by the rule-based classifier.
     confidence_threshold: 0.5
     # The class label for the high-priority posture.
-    high_priority_class: embrace
+    high_priority_class: higher
     # Enable FIWARE Orion-LD decision event reporting.
     use_orion_ld: false
     # Base URL for the Orion-LD broker when use_orion_ld is true.

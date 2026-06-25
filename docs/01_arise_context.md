@@ -58,7 +58,7 @@ The skill closes a perception-to-action loop: a high-priority cue is detected, c
 - **Hardware.** Requires an RGB camera and a ROS 2 Jazzy / Vulcanexus-capable edge device (validated on Raspberry Pi 5 and x86_64). No depth/RGB-D or multi-camera fusion is used.
 - **Untested cases.** Further industrial use cases; compatibility is expected across various ROS 2 platforms but has not been exhaustively validated.
 - **Future work.** Additional work on the exploitation and commercialisation of the developed modules, with broader platform validation as further industrial use cases are addressed.
-- **Ethical / privacy.** Privacy-by-design: local edge processing; only abstracted keypoints/labels leave the perception stage; the body index is a transient, session-scoped identifier, never used for re-identification. The skill is not certified for medical or clinical use, and the default classifier is an example stub to be replaced before any deployment.
+- **Ethical / privacy.** Privacy-by-design: local edge processing; only abstracted keypoints/labels leave the perception stage. The skill is not certified for medical or clinical use, and the default classifier is an example stub to be replaced before any deployment.
 
 ## Documentation map
 

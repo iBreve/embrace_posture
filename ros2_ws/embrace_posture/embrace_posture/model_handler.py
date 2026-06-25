@@ -149,7 +149,7 @@ class EmbracePostureModelHandler(Node):
             ParameterDescriptor(description='Minimum keypoint confidence for the rule-based classifier')
         )
         self.declare_parameter(
-            'high_priority_class', 'embrace',
+            'high_priority_class', 'higher',
             ParameterDescriptor(description='The class label for the high-priority posture')
         )
         self.declare_parameter(

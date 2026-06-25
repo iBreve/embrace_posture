@@ -1,6 +1,6 @@
 # EMBRACE High Priority Posture Skill
 
-`embrace_high_priority_posture` is a ROS 2 lifecycle skill that runs keypoint-based posture detection and rule-based classification over a configurable observation window, then returns whether a target posture class was detected above a configured threshold.
+`embrace_posture` is a ROS 2 lifecycle skill that runs keypoint-based posture detection and rule-based classification over a configurable observation window, then returns whether a target posture class was detected above a configured threshold.
 
 
 This skill is published as a reusable open-source module for the ROS 2 community, developed as part of the EMBRACE project under the ARISE programme. It is designed so that third-party developers can integrate their own custom posture classification rules without modifying the skill infrastructure. As a key element of intuitive multimodal communication is body language our reusable module focuses on posture detection, in particular, we target high-priority postures, as they present a meaningful way to enrich existing systems with multimodal interaction.
@@ -45,9 +45,9 @@ This module is one of two reusable EMBRACE skills (`embrace_gesture` and `embrac
 
 | Target platform category | Tested on | Expected compatibility | Not supported or unknown |
 |---|---|---|---|
-| Humanoid / social robot based on Arm Cortex hardware | Screen-based agent running on RPi5 | Most RPi5-based robots (e.g. future Reachy Mini versions) or any ROS 2 robot consuming the outputs | Physical humanoid not validated |
+| Social robot based on Arm Cortex hardware | Screen-based agent running on RPi5 | Most RPi5-based robots (e.g. future Reachy Mini versions) or any ROS 2 robot consuming the outputs | Physical humanoid not validated |
 | Sensors | RGB camera (Raspberry Pi Camera v3). Resolution (H/V): 4608 × 2592 pixels | Most ROS 2 `sensor_msgs/Image` sources via topic remap | Depth/RGB-D and multi-camera fusion not used |
-| Humanoid / social robot based on x86_64 hardware | Screen-based agent running on an x86_64 device. Any ROS 2 Jazzy / Vulcanexus-capable Linux device | Most x86_64 portable machines or laptops | Wide variety of hardware landscape |
+| Social robot based on x86_64 hardware | Screen-based agent running on an x86_64 device. Any ROS 2 Jazzy / Vulcanexus-capable Linux device | Most x86_64 portable machines or laptops | Wide variety of hardware landscape |
 | Sensors | Standard laptop cameras (e.g. Chicony Electronics ACER QHD user-facing camera). Resolution (H/V): 2560 × 1440 pixels | Most standard RGB cameras via ROS 2 `sensor_msgs/Image` topic remap | Depth/RGB-D and multi-camera fusion not used |
 | Simulation | Mock / recorded image topic + bundled model | RViz / any ROS 2 image source | No 3D simulator used |
 
@@ -130,7 +130,19 @@ Action endpoint: `/skill/embrace_posture`
 
 Unlike the hello world (which only proves installation), the basic demo runs the full path end-to-end.
 
-1. Launch the skill, remapping the camera topic to a live or recorded image stream:
+1. Provide a camera image stream. From the repository root, you can use the bundled example rosbag (publishes `/camera/image_raw`, which matches the default `camera_topic`):
+
+   ```bash
+   ros2 bag play ./examples/embrace_posture
+   ```
+
+   In a second terminal, launch the skill. When using the bundled rosbag, the default `camera_topic` is already correct:
+
+   ```bash
+   ros2 launch embrace_posture embrace_posture.launch.py
+   ```
+
+   For a live camera, remap `camera_topic` as needed:
 
    ```bash
    ros2 launch embrace_posture embrace_posture.launch.py \
@@ -156,7 +168,7 @@ Demo video: **[TO COMPLETE: demo video URL — new recording to be added]**. Scr
 The model handler publishes while inference is enabled (during an active skill goal).
 
 - `/skill/embrace_posture/posture` — `embrace_posture_skill_msgs/msg/PostureLabelArray`
-- `/skill/embrace_posture/priority` — `std_msgs/msg/Bool` when `high_priority_class` is detected (default: `embrace`)
+- `/skill/embrace_posture/priority` — `std_msgs/msg/Bool` when `high_priority_class` is detected (default: `higher`)
 
 ## Action Interface
 
@@ -208,7 +220,7 @@ Defaults are defined in `ros2_ws/embrace_posture/config/00-defaults.yml`.
 | `compute_enable_topic` | `/skill/embrace_posture/compute_enable` | Topic to subscribe to for enabling inference |
 | `posture_model_name` | `model.onnx` | ONNX model filename in the package share models directory |
 | `confidence_threshold` | `0.5` | Minimum keypoint confidence; keypoints below this are treated as undetected |
-| `high_priority_class` | `embrace` | Class label that triggers high-priority topic publishing and Orion-LD reporting |
+| `high_priority_class` | `higher` | Class label that triggers high-priority topic publishing and Orion-LD reporting |
 
 ## ROS4HRI Compatibility
 
@@ -234,6 +246,48 @@ Consistent with REP-155 conventions, the body ID in the EMBRACE reference implem
 ### Diagnostics
 
 The skill and model handler nodes publish on `/diagnostics` (`diagnostic_msgs/DiagnosticArray`), reporting lifecycle state, compatible with standard ROS 2 monitoring tooling.
+
+Example output from `ros2 topic echo /diagnostics` with both nodes active:
+
+```yaml
+---
+header:
+  stamp:
+    sec: 1781686152
+    nanosec: 699132371
+  frame_id: ''
+status:
+- level: "\0"
+  name: /skill/embrace_posture
+  message: skill embrace_posture is running
+  hardware_id: ''
+  values:
+  - key: Module name
+    value: embrace_posture
+  - key: Current lifecycle state
+    value: active
+  - key: '# invokations'
+    value: '0'
+---
+header:
+  stamp:
+    sec: 1781686152
+    nanosec: 945457231
+  frame_id: ''
+status:
+- level: "\0"
+  name: /skill/embrace_posture/model_handler
+  message: embrace_posture model handler is running
+  hardware_id: ''
+  values:
+  - key: Module name
+    value: embrace_posture
+  - key: Current lifecycle state
+    value: active
+  - key: Compute enabled
+    value: 'False'
+---
+```
 
 ## Customising the Classifier
 
@@ -300,7 +354,7 @@ Example `EmbraceEvent` payload:
 {
   "id": "urn:ngsi-ld:EmbraceEvent:embrace_posture:001",
   "type": "EmbraceEvent",
-  "class":  { "type": "Property", "value": "embrace" },
+  "class":  { "type": "Property", "value": "higher" },
   "source": { "type": "Property", "value": "embrace_posture" },
   "detectedAt": { "type": "Property", "value": "2026-06-30T10:15:00Z" },
   "@context": [
@@ -309,7 +363,21 @@ Example `EmbraceEvent` payload:
 }
 ```
 
-As an alternative to the in-node HTTP reporter, the high-priority `/skill/embrace_posture/priority` topic can be bridged to Orion-LD at the DDS layer using the Vulcanexus DDS↔NGSI-LD enabler. The bridge configuration is provided at `config/orionld.json`, which maps the priority topic to an `EmbraceEvent` entity.
+Alternatively, the `/skill/embrace_posture/priority` topic can be bridged to Orion-LD at the DDS layer using the Vulcanexus DDS↔NGSI-LD enabler. The bridge configuration lives at `config/orionld.json` in the repository root and maps the priority topic to an `EmbraceEvent` entity. This has a different entity structure, in that only one entity is created for the skill, and the attribute is simeply whether `priorityDetected` rather than a `class`.
+
+Example bridge configuration:
+
+```json
+"ngsild": {
+  "topics": {
+    "rt/skill/embrace_posture/priority": {
+      "entityType": "EmbraceEvent",
+      "entityId": "urn:ngsi-ld:EmbraceEvent:embrace_posture",
+      "attribute": "priorityDetected"
+    }
+  }
+}
+```
 
 ## Limitations
 
