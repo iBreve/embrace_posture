@@ -23,3 +23,27 @@ std_skills / launch_pal
       Source: PAL Robotics
 
       License: Apache License 2.0
+
+onnxruntime
+
+  Source: https://github.com/microsoft/onnxruntime
+
+  License: MIT License
+
+opencv-python
+
+  Source: https://github.com/opencv/opencv-python
+
+  License: Apache License 2.0
+
+numpy
+
+  Source: https://github.com/numpy/numpy
+
+  License: BSD 3-Clause License
+
+aiohttp
+
+  Source: https://github.com/aio-libs/aiohttp
+
+  License: Apache License 2.0

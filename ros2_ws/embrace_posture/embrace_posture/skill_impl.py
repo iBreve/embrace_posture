@@ -92,7 +92,7 @@ class EmbracePostureSkillImpl(Node):
         
         # record how much we see the class computed
         for i, pose_class in enumerate(msg.labels):
-            if pose_class not in self.current_class_counts[i]:
+            if pose_class not in self.current_class_counts.setdefault(i, {}):
                 self.current_class_counts[i][pose_class] = 1
             else:
                 self.current_class_counts[i][pose_class] += 1

@@ -371,23 +371,30 @@ class EmbracePostureModelHandler(Node):
             1
         )
 
-        # find ONNX model
-        pkg_share = get_package_share_directory('embrace_posture')
-        model_path = os.path.join(pkg_share, 'models', self.get_parameter('posture_model_name').value)
-        self.get_logger().info(f'Loading model from: {model_path}')
-        self.get_logger().info(f'Model path exists: {os.path.exists(model_path)}')
-        # initialise model
-        self.model = self._load_model(model_path)
-        # input details
-        # TODO: you should modify this to account for your own model
-        self.input_name = 'input'
-        self.input_shape = (1, 192, 192, 3)
-        self.input_dtype = np.int32
-        # output details - assumes single output
-        output_details = self.model.get_outputs()[0]
-        self.output_name = output_details.name
-        self.output_shape = output_details.shape
-        self._warmup_model()
+        try:
+            # find ONNX model
+            pkg_share = get_package_share_directory('embrace_posture')
+            model_path = os.path.join(pkg_share, 'models', self.get_parameter('posture_model_name').value)
+            self.get_logger().info(f'Loading model from: {model_path}')
+            self.get_logger().info(f'Model path exists: {os.path.exists(model_path)}')
+            # initialise model
+            self.model = self._load_model(model_path)
+            # input details
+            # TODO: you should modify this to account for your own model
+            self.input_name = 'input'
+            self.input_shape = (1, 192, 192, 3)
+            self.input_dtype = np.int32
+            # output details - assumes single output
+            output_details = self.model.get_outputs()[0]
+            self.output_name = output_details.name
+            self.output_shape = output_details.shape
+            self._warmup_model()
+        except Exception as exc:
+            self.get_logger().error(
+                f'model_handler configure failed: {exc}',
+                exc_info=True,
+            )
+            return TransitionCallbackReturn.FAILURE
 
         self.get_logger().info('Model handler embrace_posture is configured, but not yet active')
         return TransitionCallbackReturn.SUCCESS

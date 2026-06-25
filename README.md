@@ -352,11 +352,10 @@ Example `EmbraceEvent` payload:
 
 ```json
 {
-  "id": "urn:ngsi-ld:EmbraceEvent:embrace_posture:001",
+  "id": "urn:ngsi-ld:EmbraceEvent:550e8400-e29b-41d4-a716-446655440000",
   "type": "EmbraceEvent",
-  "class":  { "type": "Property", "value": "higher" },
-  "source": { "type": "Property", "value": "embrace_posture" },
-  "detectedAt": { "type": "Property", "value": "2026-06-30T10:15:00Z" },
+  "label": { "type": "Property", "value": "higher" },
+  "timestamp": { "type": "Property", "value": "2026-06-30T10:15:00Z" },
   "@context": [
     "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld"
   ]
