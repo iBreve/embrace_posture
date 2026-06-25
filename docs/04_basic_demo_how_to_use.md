@@ -40,7 +40,7 @@ While the goal is active you should see per-frame posture labels on `/skill/embr
 - **Use your own model / rule.** Replace the default classifier at `detect()` and `classify()` in `ros2_ws/embrace_posture/embrace_posture/model_handler.py` and set `posture_model_name:=your_model.onnx` at launch. The labels you return are what you pass as `class_to_look_for`.
 - **Change the high-priority class.** Set `high_priority_class` (default `higher`) to the label that should raise the `/priority` signal and the optional Orion-LD event.
 - **Enable context-broker reporting.** Set `use_orion_ld:=true` and point `orion_ld_url` at your Orion-LD broker.
-- **Run without hardware.** Play the bundled rosbag: `ros2 bag play ./examples/embrace_gesture` (from the repository root).
+- **Run without hardware.** Play the bundled rosbag: `ros2 bag play ./examples/embrace_posture` (from the repository root).
 
 ## Troubleshooting
 
