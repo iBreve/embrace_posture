@@ -9,7 +9,7 @@ The skill runs on ROS 2 Jazzy / Vulcanexus and is composed of these nodes: `embr
 | Node | `embrace_posture`, `model_handler` | ROS 2 lifecycle nodes | Skill action server + perception node |
 | Subscribes | `/camera/image_raw` | `sensor_msgs/Image` | Camera input (remappable via `camera_topic`) |
 | Publishes | `/skill/embrace_posture/posture` | `embrace_posture_skill_msgs/PostureLabelArray` | Per-frame posture labels |
-| Publishes | `/skill/embrace_posture/priority` | `std_msgs/Bool` | High-priority signal (class `embrace`) |
+| Publishes | `/skill/embrace_posture/priority` | `std_msgs/Bool` | High-priority signal (class `higher`) |
 | Action | `/skill/embrace_posture` | `embrace_posture_skill_msgs/action/EmbracePosture` | Goal: `class_to_look_for`, `duration_seconds`, `class_appearance_percentage`; result: `found` |
 | Parameter | `posture_model_name`, `high_priority_class`, `use_orion_ld`, `confidence_threshold`, `camera_topic` | see `ros2_ws/embrace_posture/config/00-defaults.yml` | Runtime parameters |
 | Launch file | `embrace_posture.launch.py` | ROS 2 / `launch_pal` | Brings up the skill and perception node |

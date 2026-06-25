@@ -362,7 +362,7 @@ Example `EmbraceEvent` payload:
 }
 ```
 
-Alternatively, the `/skill/embrace_posture/priority` topic can be bridged to Orion-LD at the DDS layer using the Vulcanexus DDS↔NGSI-LD enabler. The bridge configuration lives at `config/orionld.json` in the repository root and maps the priority topic to an `EmbraceEvent` entity. This has a different entity structure, in that only one entity is created for the skill, and the attribute is simeply whether `priorityDetected` rather than a `class`.
+Alternatively, the `/skill/embrace_posture/priority` topic can be bridged to Orion-LD at the DDS layer using the Vulcanexus DDS↔NGSI-LD enabler. The bridge configuration lives at `config/orionld.json` in the repository root and maps the priority topic to an `EmbraceEvent` entity. This has a different entity structure, in that only one entity is created for the skill, and the attribute is simply whether `priorityDetected` rather than a `class`.
 
 Example bridge configuration:
 

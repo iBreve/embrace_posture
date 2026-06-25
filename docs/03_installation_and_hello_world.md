@@ -5,7 +5,7 @@
 | Dependency category | Required for hello world | Required for full demo | Evidence |
 |---|---|---|---|
 | Operating system | Ubuntu 24.04 (ROS 2 Jazzy-supported) | Ubuntu 24.04 | README |
-| ROS 2 Packages | `cv_bridge`, `diagnostic_msgs`, `hri_msgs`, `launch`, `launch_pal`, `launch_ros`, `rcl_interfaces`, `sensor_msgs`, `std_msgs` | same | `ros2_ws/embrace_gesture/package.xml` |
+| ROS 2 Packages | `cv_bridge`, `diagnostic_msgs`, `hri_msgs`, `launch`, `launch_pal`, `launch_ros`, `rcl_interfaces`, `sensor_msgs`, `std_msgs` | same | `ros2_ws/embrace_posture/package.xml` |
 | Python dependencies | `aiohttp`, `numpy`, `onnxruntime`, `opencv-python` | same | requirements.txt |
 | FIWARE / Context Broker | Optional (`use_orion_ld=false`) | Optional | `config/`, README |
 | Hardware | None — bundled model + mock/recorded image topic | RGB camera (ROS 2-compatible, e.g. Pi Camera v3 on RPi5) | Docs, subscribes to a standard sensor_msgs/Image topic |
