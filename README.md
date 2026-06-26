@@ -45,20 +45,22 @@ This module is one of two reusable EMBRACE skills (`embrace_gesture` and `embrac
 
 | Target platform category | Tested on | Expected compatibility | Not supported or unknown |
 |---|---|---|---|
-| Social robot based on Arm Cortex hardware | Screen-based agent running on RPi5 | Most RPi5-based robots (e.g. future Reachy Mini versions) or any ROS 2 robot consuming the outputs | Physical humanoid not validated |
-| Sensors | RGB camera (Raspberry Pi Camera v3). Resolution (H/V): 4608 × 2592 pixels | Most ROS 2 `sensor_msgs/Image` sources via topic remap | Depth/RGB-D and multi-camera fusion not used |
-| Social robot based on x86_64 hardware | Screen-based agent running on an x86_64 device. Any ROS 2 Jazzy / Vulcanexus-capable Linux device | Most x86_64 portable machines or laptops | Wide variety of hardware landscape |
-| Sensors | Standard laptop cameras (e.g. Chicony Electronics ACER QHD user-facing camera). Resolution (H/V): 2560 × 1440 pixels | Most standard RGB cameras via ROS 2 `sensor_msgs/Image` topic remap | Depth/RGB-D and multi-camera fusion not used |
+| Social robot based on Arm Cortex Hardware | Embodied setup using Raspberry Pi 5-based edge hardware running the full ROS 2 perception stack, including camera-based input and a screen-based interactive agent. | ROS 2 Jazzy/Vulcanexus- based ARM robots using RPi 5 or equivalent hardware and consuming the module outputs (e.g. future Reachy Mini versions).
+| Platforms other than the RPi 5 (ARM) and x86_64 Linux environments have not been validated |
+| External Sensors | RGB camera (Raspberry Pi Camera v3). Resolution (H/V): 4608 × 2592 pixels | Most ROS 2 `sensor_msgs/Image` sources via topic remap | Depth/RGB-D and multi-camera fusion not used |
+| Social robot based on x86_64 Hardware | Additional screen-based agent validation on x86_64 systems | ROS 2 Jazzy/Vulcanexus-compatible x86_64 Linux systems, including laptops, mini PCs and robot controllers capable of running the perception modules or consuming their outputs.| Platforms other than the RPi 5 (ARM) and x86_64 Linux environments have not been validated. |
+| Integrated Sensors | Standard integrated device RGB cameras like Chicony Electronics ACER QHD user-facing camera or equivalent embedded sensors. Resolution (Horizontal/Vertical): 2560 × 1440 pixels | Most standard RGB cameras via ROS 2 `sensor_msgs/Image` topic remap | Depth/RGB-D and multi-camera fusion not used |
 | Simulation | Mock / recorded image topic + bundled model | RViz / any ROS 2 image source | No 3D simulator used |
 
 ## Robot Missions and Tasks
 
-| Mission | Contributes? | How |
+| Mission | Contributes | How |
 |---|---|---|
 | Operator monitoring / assistance | Yes | Core use case: detect a high-priority "call-for-assistance" posture and raise a priority event/alert. |
 | Safety-aware task execution | Yes | The high-priority signal can pause or redirect a robot when a person signals. |
 | Human-aware navigation | Indirect | High-priority human cues can gate or trigger navigation behaviours. |
 | Teleoperation / remote supervision | Indirect | Priority events can notify a remote supervisor or dashboard. |
+| Other - Assisted-care / social HRI | Yes | Primary validated use case: enables multimodal interaction with older adults through gesture or posture in assisted-living environments. |
 
 ## Off-the-shelf Capabilities
 
