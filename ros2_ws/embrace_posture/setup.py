@@ -26,8 +26,8 @@ setup(
     version="1.0.0",
     license="Apache-2.0",
     description="The posture detection / classification skill as part of the open-source skills from the EMBRACE ROS2 project",
-    author="seanie5011",
-    author_email="seanie500@hotmail.com",
+    author="Seán O'Riordan",
+    author_email="sean@ibreve.com",
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/' + NAME, ['package.xml']),

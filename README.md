@@ -160,7 +160,7 @@ Unlike the hello world (which only proves installation), the basic demo runs the
 
 3. **Expected output:** per-frame posture labels on `/skill/embrace_posture/posture`, a `True` on `/skill/embrace_posture/priority` while the high-priority class is observed, and an action result with `found=true` if the class ratio exceeds the requested threshold within the window. With `use_orion_ld:=true`, an `EmbraceEvent` entity also appears in the Orion-LD broker.
 
-Demo video: **[TO COMPLETE: demo video URL — new recording to be added]**. Screenshots: see `media/screenshots/`.
+Demo video: see [this Google Drive link](https://drive.google.com/file/d/1KM2HAtMGAMAec2wctn6b4mXlTLhNkgcm/view?usp=sharing). Screenshots: see `media/`.
 
 **Troubleshooting:** if detections are sparse, lower `confidence_threshold` (e.g. `0.1`) and ensure the relevant body parts are visible; verify lifecycle state via `/diagnostics`.
 
